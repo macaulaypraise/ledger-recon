@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+chaos-report.json
+chaos-bank.csv
+.venv/
+.ruff_cache/
+*.egg-info/
+.vscode/

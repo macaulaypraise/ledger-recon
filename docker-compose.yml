@@ -1,0 +1,42 @@
+# Local development stack. Passwords below are dev-only defaults; override them in .env.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: postgres
+      LEDGER_OWNER_PASSWORD: ${LEDGER_OWNER_PASSWORD:-owner_dev}
+      LEDGER_APP_PASSWORD: ${LEDGER_APP_PASSWORD:-app_dev}
+    # Bound to localhost only: never publish Postgres on a public interface.
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/initdb:/docker-entrypoint-initdb.d:ro
+      - ./scripts/db:/bootstrap:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ledger"]
+      interval: 2s
+      retries: 30
+
+  api:
+    build: { context: ., target: runtime }
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://ledger_app:${LEDGER_APP_PASSWORD:-app_dev}@db:5432/ledger
+      MIGRATION_DATABASE_URL: postgresql+asyncpg://ledger_owner:${LEDGER_OWNER_PASSWORD:-owner_dev}@db:5432/ledger
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+
+  worker:
+    build: { context: ., target: runtime }
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://ledger_app:${LEDGER_APP_PASSWORD:-app_dev}@db:5432/ledger
+    command: ["python", "-m", "app.cli", "worker", "--interval", "2"]
+    healthcheck: { disable: true }
+    # The API applies migrations on start; the worker also waits for them itself.
+    depends_on: { api: { condition: service_healthy } }
+
+volumes:
+  pgdata:
