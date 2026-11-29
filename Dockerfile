@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Base pinned by digest (python:3.12-slim, resolved 2026-11-28). Bump deliberately, not by accident.
-FROM python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS base
+FROM python@sha256:e4bc83a3314d078d651f06c8440e9a03ba892ee2f6577437f174abd8731fb343 AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PYTHONPATH=/srv
 WORKDIR /srv
