@@ -1,5 +1,7 @@
 # ledger-recon
 
+[![CI](https://github.com/macaulaypraise/ledger-recon/actions/workflows/ci.yml/badge.svg)](https://github.com/macaulaypraise/ledger-recon/actions/workflows/ci.yml)
+
 A Postgres double-entry ledger with idempotent webhook ingestion (Paystack and Flutterwave v4) and a reconciliation engine. The engine matches provider events against the ledger and a bank statement, flags breaks, and fixes the ones it can fix safely.
 
 It's built to answer the question Nigerian fintech teams ask every day: *the customer was debited, so where did the money go, and has it come back?*

@@ -1,0 +1,11 @@
+# Keeps the pinned action SHAs and the base image digest current via weekly PRs (CI runs on each).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
